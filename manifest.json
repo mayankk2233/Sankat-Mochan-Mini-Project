@@ -1,0 +1,12 @@
+{
+  "name": "Sankat Mochan",
+  "short_name": "SankatMochan",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#004aad",
+  "icons": [
+    { "src": "assets/icon 1.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon 1.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

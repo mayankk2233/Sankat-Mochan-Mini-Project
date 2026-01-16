@@ -1,0 +1,80 @@
+[
+  {
+    "id": "1765734681793",
+    "cadetName": "hi",
+    "enrollmentNumber": "12",
+    "instituteName": "ba",
+    "bloodGroup": "A-",
+    "allergies": "kni",
+    "emergencyContact": "1233455677",
+    "relationEmergencyContact": "son",
+    "timestamp": "2025-12-14T17:51:21.793Z",
+    "updatedAt": "2025-12-17T17:16:19.844Z"
+  },
+  {
+    "id": "1765735314420",
+    "cadetName": "mayank",
+    "enrollmentNumber": "1",
+    "instituteName": "abes",
+    "bloodGroup": "B",
+    "allergies": "none",
+    "emergencyContact": "8630072577",
+    "relationEmergencyContact": "son",
+    "timestamp": "2025-12-14T18:01:54.420Z"
+  },
+  {
+    "id": "1765769827515",
+    "cadetName": "pdfs",
+    "enrollmentNumber": "1",
+    "instituteName": "vc",
+    "bloodGroup": "v",
+    "allergies": "sc",
+    "emergencyContact": "47684729363",
+    "relationEmergencyContact": "sough",
+    "timestamp": "2025-12-15T03:37:07.515Z"
+  },
+  {
+    "id": "1765770314629",
+    "cadetName": "jain",
+    "enrollmentNumber": "34",
+    "instituteName": "akg",
+    "bloodGroup": "A+",
+    "allergies": "nine",
+    "emergencyContact": "7638291739",
+    "relationEmergencyContact": "Father",
+    "timestamp": "2025-12-15T03:45:14.629Z"
+  },
+  {
+    "id": "1765991164536",
+    "cadetName": "name",
+    "enrollmentNumber": "23",
+    "instituteName": "abes",
+    "bloodGroup": "A-",
+    "allergies": "none",
+    "emergencyContact": "4354234564",
+    "relationEmergencyContact": "Guardian",
+    "timestamp": "2025-12-17T17:06:04.536Z"
+  },
+  {
+    "id": "1765991750752",
+    "cadetName": "hi",
+    "enrollmentNumber": "343",
+    "instituteName": "24dv",
+    "bloodGroup": "A+",
+    "allergies": "zv",
+    "emergencyContact": "1234567895",
+    "relationEmergencyContact": "Brother",
+    "timestamp": "2025-12-17T17:15:50.752Z"
+  },
+  {
+    "id": "1766119587522",
+    "cadetName": "Mayank",
+    "enrollmentNumber": "1234",
+    "instituteName": "Abes",
+    "bloodGroup": "A+",
+    "allergies": "none",
+    "emergencyContact": "1234567899",
+    "relationEmergencyContact": "Brother",
+    "timestamp": "2025-12-19T04:46:27.522Z"
+  }
+]

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medical QR + NFC System</title>
+
+  <!-- QR Code Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      transition: background 0.5s ease-in;
+    }
+
+    body.bg-loaded {
+      background: url('userbg.png') no-repeat center center/cover;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #004aad;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 18px;
+    }
+
+    form label {
+      display: block;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+      color: #444;
+      margin-top: 12px;
+    }
+
+    form input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    form input:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+    button {
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 18px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    #user-form button {
+      background: #009fe3;
+      color: white;
+    }
+
+    #user-form button:hover {
+      background: #0086c4;
+    }
+
+    #qr-code {
+      margin-top: 20px;
+      display: none;
+    }
+
+    #qr-code canvas {
+      margin: auto;
+      display: block;
+    }
+
+    .download-btn {
+      background: #4CAF50;
+      color: #fff;
+      display: none;
+    }
+
+    .download-btn:hover {
+      background: #388e3c;
+    }
+
+    .nfc-btn {
+      background: #f39c12;
+      color: #fff;
+      display: none;
+    }
+
+    .nfc-btn:hover {
+      background: #d68910;
+    }
+
+    .switch {
+      margin-top: 15px;
+    }
+
+    .switch button {
+      background: #e0e0e0;
+      color: #333;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .status.success {
+      color: green;
+    }
+
+    .status.error {
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>MEDICAL QR + NFC SYSTEM</h1>
+    <h2>Generate QR Code & Write to NFC</h2>
+
+    <form id="user-form">
+      <label for="cadet-name">Name: <span style="color: red;">*</span></label>
+      <input type="text" id="cadet-name" placeholder="Enter full name" required minlength="3">
+
+      <label for="enrollment-number">Enrollment Number: <span style="color: red;">*</span></label>
+      <input type="text" id="enrollment-number" placeholder="Enter enrollment number" required>
+
+      <label for="institute-name">Organisation Name: <span style="color: red;">*</span></label>
+      <input type="text" id="institute-name" placeholder="Enter Organisation name" required>
+
+      <label for="blood-group">Blood Group: <span style="color: red;">*</span></label>
+      <select id="blood-group" required
+        style="width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; outline: none; transition: border 0.3s ease, box-shadow 0.3s ease;">
+        <option value="">Select Blood Group</option>
+        <option value="A+">A+ (A Positive)</option>
+        <option value="A-">A- (A Negative)</option>
+        <option value="B+">B+ (B Positive)</option>
+        <option value="B-">B- (B Negative)</option>
+        <option value="AB+">AB+ (AB Positive)</option>
+        <option value="AB-">AB- (AB Negative)</option>
+        <option value="O+">O+ (O Positive)</option>
+        <option value="O-">O- (O Negative)</option>
+      </select>
+
+      <label for="allergies">Allergies: <span style="color: red;">*</span></label>
+      <input type="text" id="allergies" placeholder="Enter any known allergies (or 'None')" required>
+
+      <label for="emergency-contact">Emergency Contact Number: <span style="color: red;">*</span></label>
+      <input type="tel" id="emergency-contact" placeholder="10-digit mobile number" required pattern="[0-9]{10}"
+        maxlength="10">
+
+      <label for="relation-emergency-contact">Relation with Emergency Contact: <span
+          style="color: red;">*</span></label>
+      <select id="relation-emergency-contact" required
+        style="width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; outline: none; transition: border 0.3s ease, box-shadow 0.3s ease;">
+        <option value="">Select Relation</option>
+        <option value="Father">Father</option>
+        <option value="Mother">Mother</option>
+        <option value="Brother">Brother</option>
+        <option value="Sister">Sister</option>
+        <option value="Spouse">Spouse</option>
+        <option value="Guardian">Guardian</option>
+        <option value="Friend">Friend</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <button type="submit">Generate QR Code & Save</button>
+    </form>
+
+    <div id="qr-code"><canvas id="canvas"></canvas></div>
+    <button id="download-qr" class="download-btn">Download QR Code</button>
+    <button id="write-nfc" class="nfc-btn">Write to NFC Tag</button>
+    <p class="status" id="status-msg"></p>
+
+    <div class="switch">
+      <button id="toggle-btn">Switch to Scanner</button>
+    </div>
+  </div>
+
+  <script>
+    // Lazy load background
+    const bg = new Image();
+    bg.src = "userbg.png";
+    bg.onload = () => document.body.classList.add("bg-loaded");
+
+    const userForm = document.getElementById("user-form");
+    const qrCodeDiv = document.getElementById("qr-code");
+    const downloadBtn = document.getElementById("download-qr");
+    const writeNfcBtn = document.getElementById("write-nfc");
+    const toggleBtn = document.getElementById("toggle-btn");
+    const canvas = document.getElementById("canvas");
+    const statusMsg = document.getElementById("status-msg");
+
+    let generatedPayload = null;
+
+    // Form submit -> send to backend AND generate QR
+    userForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // Collect form data
+      const payload = {
+        cadetName: document.getElementById("cadet-name").value,
+        enrollmentNumber: document.getElementById("enrollment-number").value,
+        instituteName: document.getElementById("institute-name").value,
+        bloodGroup: document.getElementById("blood-group").value,
+        allergies: document.getElementById("allergies").value,
+        emergencyContact: document.getElementById("emergency-contact").value,
+        relationEmergencyContact: document.getElementById("relation-emergency-contact").value
+      };
+
+      // Show loading status
+      statusMsg.textContent = "⏳ Saving data...";
+      statusMsg.className = "status";
+
+      try {
+        // Send to backend
+        const response = await fetch('http://localhost:3000/api/addUser', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Success - save payload and generate QR
+          generatedPayload = payload;
+
+          QRCode.toCanvas(canvas, JSON.stringify(payload), { width: 220 }, (err) => {
+            if (!err) {
+              qrCodeDiv.style.display = "block";
+              downloadBtn.style.display = "block";
+              writeNfcBtn.style.display = "block";
+              statusMsg.textContent = "✅ Data saved to server & QR Code generated!";
+              statusMsg.className = "status success";
+            }
+          });
+        } else {
+          statusMsg.textContent = "❌ Failed to save: " + result.message;
+          statusMsg.className = "status error";
+        }
+      } catch (error) {
+        statusMsg.textContent = "❌ Server error. Make sure backend is running!";
+        statusMsg.className = "status error";
+        console.error('Error:', error);
+      }
+    });
+
+    // Download QR
+    downloadBtn.addEventListener("click", () => {
+      const url = canvas.toDataURL("image/png");
+      const a = document.createElement("a");
+      a.href = url;
+      const cadet = generatedPayload?.cadetName?.replace(/\s+/g, "_") || "cadet";
+      a.download = `${cadet}_qr.png`;
+      a.click();
+    });
+
+    // NFC Writing
+    writeNfcBtn.addEventListener("click", async () => {
+      if ("NDEFReader" in window) {
+        try {
+          const ndef = new NDEFReader();
+          await ndef.write({
+            records: [
+              {
+                recordType: "mime",
+                mediaType: "application/json",
+                data: new TextEncoder().encode(JSON.stringify(generatedPayload))
+              }
+            ]
+          });
+          statusMsg.textContent = "✅ Data written to NFC tag successfully!";
+          statusMsg.className = "status success";
+        } catch (error) {
+          statusMsg.textContent = "❌ NFC write failed: " + error.message;
+          statusMsg.className = "status error";
+        }
+      } else {
+        statusMsg.textContent = "⚠️ NFC not supported. Use latest Chrome on Android with NFC enabled.";
+        statusMsg.className = "status error";
+      }
+    });
+
+    // Switch to scanner
+    toggleBtn.addEventListener("click", () => {
+      window.location.href = "index.html"; // scanner page must exist
+    });
+  </script>
+</body>
+
+</html>
